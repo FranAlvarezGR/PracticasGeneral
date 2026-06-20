@@ -17,44 +17,67 @@ def menu():
         return select
 
 
-def addGame():
-    finA = False
-    while finA == False:
+def ValN(tipe,msg,msgEr,msgEx,nMin,nMax):
+    validN = False
+    while validN == False:
         try:
-
-            newG = input("ingrese el nombre del juego: ")
+            num = tipe(input(msg))
         except:
-            print("Nombre no valido!!")
+            print(msgEx)
         else:
-            print("")
-            try:
-                year = int(input("Ingrese el año de publicacion"))
-            except:
-                print("Debe ingresar un N°")
+            if nMin < num <= nMax:
+                validN = True
+                return num
             else:
-                if 1970 >= year:
-                    print("El año no puede ser menor a 1970!")
-                else:
-                    print("")
-                    try: 
-                        price = int(input("Dele valor a esa vaina: "))
-                    except:
-                        print("debe ingresar un valor numerico")
-                        if price <= 0:
-                            print("El valor del producto no puede ser menor a 0!!!")
-                    else:
-                        game = { 
-                                "Juego" : (newG),
-                                "anho" : (year),
-                                "precio" : (price),
-                                "Disponibilidad" : False
-                                } 
-                        finA = True
-                        return game
+                print(msgEr)
+    
+def addG():
+        finA = False
+        ListG =[]
+        while finA == False:
+            try:
+                newG = input("ingrese el nombre del juego: ")
+            except:
+                print("Nombre no valido!!")
+                if len(newG) == 0:
+                    print("Debe ingresar un Nombre!!")
+            else:
+                year = ValN(int,"ingrese el año de publicacion: ","fuera de rango","ERROR debe ingresar un N°",1970,2027)
+                valor= ValN(int,"ingrese el precio del producto: ","fuera de rango!!","ERROR debe ingresar un N°",0,150000)
+                game = {"Juego": newG,
+                        "anho":year,
+                        "precio":valor,
+                        "Disponibilidad":False}
+                finA = True
+                ListG.append(game)
+                return ListG
+                
 
+def search(ListG,newG):
+    valid = False
+    if len(ListG) != 0:
+        valid = True
+        
+        for x in range(len(ListG)):
+            if ListG[x]["Juego"] == newG:
+                print(f"precio del producto: ${[ListG] [x]["price"]}")
+                return x
+    if valid == False:
+        print("No hay directorios actualmente")
+        return
 
-def search(z):
-    search = input("Ingrese el nombre del juego que desea buscar: ")
-    for x in range(len(z)):
-         return x
+def KillG(ListG,newG):
+    valid = False
+    if len(ListG) != 0:
+        valid = True
+        
+        for x in range(len(ListG)):
+            if ListG[x]["Juego"] == newG:
+                print("Juego encontrado!")
+                ListG.pop(newG)
+                return ListG
 
+    if valid == False:
+        print("No hay directorios actualmente")
+        return
+    
