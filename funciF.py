@@ -33,7 +33,7 @@ def ValN(tipe,msg,msgEr,msgEx,nMin,nMax):
     
 def addG():
         finA = False
-        ListG ={}
+        game ={}
         while finA == False:
             try:
                 newG = input("ingrese el nombre del juego: ")
@@ -60,7 +60,7 @@ def search(ListG,name):
         
         for x in range(len(ListG)):
             if ListG[x]["Juego"] == name:
-                print(f"precio del producto: ${[ListG] [x]["price"]}")
+                print(f"precio del producto: ${ListG[x]["precio"]}")
                 return x
     if valid == False:
         print("No hay directorios actualmente")
@@ -74,8 +74,7 @@ def KillG(ListG,name):
         
         for x in range(len(ListG)):
             if ListG[x]["Juego"] == name:
-                pos = x
-                
+                pos = x    
         if pos != -1:
             ListG.pop(pos)
             print("Juego Eliminado!")
@@ -87,6 +86,9 @@ def KillG(ListG,name):
         return
     
 def actDis(ListG):
+    if len(ListG) == 0:
+        print("No hay videojuegos actualmente")
+        return
     for x in range(len(ListG)):
         if ListG[x]["anho"] >= 2018:
             ListG [x]["disponibilidad"] = True
@@ -102,3 +104,33 @@ def ShowV(ListG):
         print ("====================")
     for key, value in game.items():
         print(f"{key} : {value}")
+
+finM = False
+ListG =[]
+while finM == False:
+    print("""
+    ========== MENÚ PRINCIPAL ==========
+    1. Agregar videojuego
+    2. Buscar videojuego
+    3. Eliminar videojuego
+    4. Actualizar disponibilidad
+    5. Mostrar videojuegos
+    6. Salir
+    ===================================
+    """)
+    select = menu()
+    if select == "1":
+        ListG = addG()
+    elif select == "2":
+        search(ListG,input("Seleccione juego a buscar: "))
+    elif select == "3":
+        ListG = KillG(ListG, input("Seleccione juego a borrar: "))
+    elif select == "4":
+        ListG == actDis(ListG)
+    elif select == "5":
+        ShowV(ListG)
+    elif select =="6":
+        print("sayonara")
+        finM == True
+    else:
+        print("Opcion no valida!")
