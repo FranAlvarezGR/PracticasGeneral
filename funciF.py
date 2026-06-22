@@ -33,7 +33,7 @@ def ValN(tipe,msg,msgEr,msgEx,nMin,nMax):
     
 def addG():
         finA = False
-        ListG =[]
+        ListG ={}
         while finA == False:
             try:
                 newG = input("ingrese el nombre del juego: ")
@@ -53,31 +53,52 @@ def addG():
                 return ListG
                 
 
-def search(ListG,newG):
+def search(ListG,name):
     valid = False
     if len(ListG) != 0:
         valid = True
         
         for x in range(len(ListG)):
-            if ListG[x]["Juego"] == newG:
+            if ListG[x]["Juego"] == name:
                 print(f"precio del producto: ${[ListG] [x]["price"]}")
                 return x
     if valid == False:
         print("No hay directorios actualmente")
         return
 
-def KillG(ListG,newG):
+def KillG(ListG,name):
     valid = False
+    pos = -1
     if len(ListG) != 0:
         valid = True
         
         for x in range(len(ListG)):
-            if ListG[x]["Juego"] == newG:
-                print("Juego encontrado!")
-                ListG.pop(newG)
-                return ListG
-
+            if ListG[x]["Juego"] == name:
+                pos = x
+                
+        if pos != -1:
+            ListG.pop(pos)
+            print("Juego Eliminado!")
+        else:
+            print("Videojuego no localizado")
+            return ListG
     if valid == False:
         print("No hay directorios actualmente")
         return
     
+def actDis(ListG):
+    for x in range(len(ListG)):
+        if ListG[x]["anho"] >= 2018:
+            ListG [x]["disponibilidad"] = True
+        else:
+            print("")
+    return ListG
+def ShowV(ListG):
+    if len(ListG) == 0:
+        print("No existen juegos registrados actualmente")
+        return
+    
+    for game in ListG:
+        print ("====================")
+    for key, value in game.items():
+        print(f"{key} : {value}")
